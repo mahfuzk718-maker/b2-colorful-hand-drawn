@@ -1,0 +1,157 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>B2 Style Test</title>
+<style>
+  @font-face { font-family: 'Patrick Hand'; src: url('../assets/fonts/PatrickHand-Regular.ttf'); }
+  @font-face { font-family: 'Caveat'; src: url('../assets/fonts/Caveat-Variable.ttf'); font-weight: 400 700; }
+  html, body { margin: 0; padding: 0; background: #F3E9D6; }
+  svg { display: block; }
+</style>
+<script src="b2-draw.js"></script>
+</head>
+<body>
+<script>
+(async function () {
+  const T = window.B2_TOKENS;
+  const mode = new URLSearchParams(location.search).get('mode') || '16x9';
+  await document.fonts.load('60px "Patrick Hand"');
+  await document.fonts.load('700 60px "Caveat"');
+
+  const [W, H] = mode === '9x16' ? [1080, 1920] : [1920, 1080];
+  const svg = document.createElementNS(B2.NS, 'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  document.body.appendChild(svg);
+  B2.defs(svg, T, W, H);
+  const pen = new B2.Pen(svg, T, mode === '9x16' ? 23 : mode === 'board' ? 5 : 11);
+  const A = T.color.accent, WS = T.color.wash;
+  B2.paperBase(pen, W, H);
+
+  const CAPTION = 'Small habits shape your whole day';
+
+  if (mode === '16x9') {
+    const floor = Math.round(H * T.layout['16x9'].floorLineY);           // 864
+    pen.wash([[70, 60], [W - 70, 52], [W - 64, floor], [76, floor + 4]], WS.wall, 0.7);
+    pen.wash([[90, floor + 6], [W - 90, floor], [W - 110, H - 40], [120, H - 46]], WS.floor, 0.55);
+    pen.stroke([[60, floor], [W * 0.5, floor + 3], [W - 60, floor - 2]], { w: T.line.background, jitter: T.line.jitter.background });
+
+    B2.env.window(pen, 250, 190, 440, 420);
+    B2.env.frame(pen, 870, 250, 190, 150);
+    B2.props.clock(pen, 1600, 300, 74);
+    B2.env.rug(pen, 1150, floor + 22, 340, 26);
+    B2.env.table(pen, 1420, 690, 260, floor);
+    B2.props.books(pen, 1450, 690, 120);
+    B2.props.lamp(pen, 1620, 690, 150);
+    B2.props.plant(pen, 1790, floor, 150);
+
+    B2.pip(pen, { x: 1150, ground: floor + 22, H: T.character.headDiameterPx16x9, dir: -1,
+      pose: { lean: -3, tilt: -6, armL: [-35, -110], armR: [12, 4], legL: [-8, -3], legR: [8, 3], expr: 'happy', holding: 'mug' } });
+
+    // handwritten annotation + doodles
+    pen.text(760, 140, 'morning light!', { size: 56, rotate: -4 });
+    pen.arrow([[800, 160], [760, 210], [680, 250]]);
+    pen.sparkle(860, 440, 18);
+    pen.sparkle(980, 560, 14, A.teal);
+
+    B2.paperTop(pen, W, H);
+    B2.caption(pen, W, H, '16x9', CAPTION);
+  }
+
+  if (mode === '9x16') {
+    const floor = Math.round(H * T.layout['9x16'].floorLineY);            // 1190
+    pen.wash([[50, 120], [W - 50, 110], [W - 46, floor], [56, floor + 4]], WS.wall, 0.7);
+    pen.wash([[64, floor + 6], [W - 64, floor], [W - 80, 1640], [90, 1634]], WS.floor, 0.55);
+    pen.stroke([[44, floor], [W * 0.5, floor + 3], [W - 44, floor - 2]], { w: T.line.background, jitter: T.line.jitter.background });
+
+    B2.env.window(pen, 120, 280, 380, 360);
+    B2.props.clock(pen, 860, 420, 82);
+    B2.env.rug(pen, 600, floor + 22, 300, 26);
+    B2.env.table(pen, 820, 1030, 200, floor);
+    B2.props.books(pen, 845, 1030, 105);
+    B2.props.plant(pen, 160, floor, 130);
+
+    B2.pip(pen, { x: 640, ground: floor + 22, H: 124, dir: -1,
+      pose: { lean: -3, tilt: -6, armL: [-35, -110], armR: [12, 4], legL: [-8, -3], legR: [8, 3], expr: 'happy', holding: 'mug' } });
+
+    pen.text(560, 250, 'morning light!', { size: 64, rotate: -4 });
+    pen.arrow([[600, 272], [570, 320], [510, 350]]);
+    pen.sparkle(800, 640, 18);
+
+    B2.paperTop(pen, W, H);
+    B2.caption(pen, W, H, '9x16', CAPTION);
+  }
+
+  if (mode === 'board') {
+    const ink = T.color.ink.line, lab = { font: 'Patrick Hand', size: 24, weight: 400, color: T.color.ink.soft, anchor: 'middle' };
+    const h2 = (x, y, s) => { pen.text(x, y, s, { size: 46 }); pen.stroke([[x, y + 10], [x + s.length * 19, y + 12]], { w: 3, double: false, color: A.tomato }); };
+    pen.text(60, 82, 'B2 Colorful Hand-Drawn', { size: 72 });
+    pen.text(790, 82, 'style board v0.1 - for approval', { size: 40, color: T.color.ink.soft, weight: 500 });
+
+    // Palette
+    h2(60, 160, 'Palette');
+    const sw = [['paper', T.color.paper.base], ['ivory', T.color.paper.ivory], ['ink', T.color.ink.line], ['ink soft', T.color.ink.soft],
+      ['tomato', A.tomato], ['mustard', A.mustard], ['teal', A.teal], ['sky', A.sky], ['leaf', A.leaf], ['plum', A.plum], ['blush', A.blush], ['wood', A.wood]];
+    sw.forEach(([n, c], i) => {
+      const x = 70 + (i % 6) * 140, y = 190 + Math.floor(i / 6) * 150;
+      pen.shape([[x, y], [x + 110, y + 4], [x + 106, y + 84], [x + 4, y + 80]], { fill: c, w: 3, jitter: 1, dx: 3, dy: 3 });
+      pen.text(x + 55, y + 108, n, lab); pen.text(x + 55, y + 130, c, { ...lab, size: 20 });
+    });
+
+    // Line weights
+    h2(60, 520, 'Line weights');
+    [['character 6', T.line.character], ['prop 4.5', T.line.propMajor], ['background 3.5', T.line.background], ['detail 2.75', T.line.propDetail]].forEach(([n, w], i) => {
+      const y = 570 + i * 44;
+      pen.stroke([[80, y], [330, y + 2]], { w, jitter: 1.6 });
+      pen.text(350, y + 8, n, { ...lab, anchor: 'start' });
+    });
+
+    // Props
+    h2(560, 520, 'Props');
+    B2.props.mug(pen, 620, 660, 60, A.tomato, { steam: true });
+    B2.props.books(pen, 690, 660, 90);
+    B2.props.plant(pen, 860, 660, 90);
+    B2.props.lamp(pen, 600, 830, 110);
+    B2.props.phone(pen, 700, 775, 100);
+    B2.props.clock(pen, 810, 775, 46);
+    B2.props.bulb(pen, 910, 768, 76);
+
+    // Caption sample
+    h2(60, 900, 'Caption');
+    B2.caption(pen, W, H, '16x9', 'One clear idea per caption', { cx: 420, cy: 990 });
+
+    // Expressions
+    h2(1000, 160, 'Pip - expressions');
+    ['happy', 'curious', 'surprised', 'thinking', 'sad', 'determined', 'laughing'].forEach((e, i) => {
+      const x = 1050 + i * 124, y = 260;
+      B2.head(pen, [x, y], 46, 1, e);
+      pen.text(x, y + 92, e, lab);
+    });
+
+    // Poses + proportions
+    h2(1000, 440, 'Pip - poses & proportions');
+    const g0 = 960;
+    const Hh = 64;
+    pen.text(1050, g0 + 50, 'neutral', lab);
+    B2.pip(pen, { x: 1050, ground: g0, H: Hh, dir: 1, pose: { expr: 'happy' } });
+    pen.text(1270, g0 + 50, 'explaining', lab);
+    B2.pip(pen, { x: 1270, ground: g0, H: Hh, dir: 1, pose: { lean: 3, armR: [120, 150], armL: [-25, -10], legL: [-12, -6], legR: [10, 4], expr: 'curious' } });
+    B2.props.bulb(pen, 1330, 640, 56);
+    pen.text(1490, g0 + 50, 'thinking', lab);
+    B2.pip(pen, { x: 1490, ground: g0, H: Hh, dir: 1, pose: { tilt: 8, armR: [35, 175], armL: [-15, -5], legL: [-4, 0], legR: [12, 6], expr: 'thinking' } });
+    pen.text(1710, g0 + 50, 'walking, mug', lab);
+    B2.pip(pen, { x: 1710, ground: g0, H: Hh, dir: 1, pose: { lean: 5, armL: [-30, -15], armR: [25, -50], legL: [-22, -12], legR: [24, 8], expr: 'happy', holding: 'mug' } });
+    // proportion ruler
+    const rx = 1830, top = g0 - Hh * T.character.totalHeightH;
+    pen.stroke([[rx, top], [rx, g0]], { w: 2, double: false, color: T.color.ink.soft });
+    for (let k = 0; k <= 4; k++) pen.stroke([[rx - 8, g0 - k * Hh], [rx + 8, g0 - k * Hh]], { w: 2, double: false, color: T.color.ink.soft });
+    pen.text(rx, top - 14, '4.4 H', lab);
+
+    B2.paperTop(pen, W, H);
+  }
+
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

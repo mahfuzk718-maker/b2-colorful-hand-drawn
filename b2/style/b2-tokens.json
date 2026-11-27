@@ -1,0 +1,271 @@
+{
+  "style": "B2 Colorful Hand-Drawn",
+  "version": "0.1.0-style-test",
+  "status": "draft - awaiting approval",
+  "color": {
+    "paper": {
+      "base": "#F3E9D6",
+      "ivory": "#FBF6EA",
+      "shade": "#E6D8BD",
+      "fiber": "#C9B48F"
+    },
+    "ink": {
+      "line": "#2B2622",
+      "soft": "#5A4F45",
+      "faint": "#8C7F70"
+    },
+    "accent": {
+      "tomato": "#E4572E",
+      "mustard": "#F2B134",
+      "teal": "#2A9D8F",
+      "sky": "#7BBBDC",
+      "leaf": "#7FB069",
+      "plum": "#8E6C8A",
+      "blush": "#F2A6A0",
+      "wood": "#C18F62"
+    },
+    "wash": {
+      "wall": "#F6DFB4",
+      "floor": "#E9C9A0",
+      "skyLight": "#CDE6F2",
+      "leafLight": "#CFE3BE"
+    },
+    "rules": {
+      "maxAccentsPerScene": 4,
+      "heroAccent": "One accent dominates each scene (largest filled area); max 3 supporting accents.",
+      "noPureBlackOrWhite": true,
+      "noGradientsExceptWashes": true,
+      "noNeon": true
+    }
+  },
+  "line": {
+    "unit": "px at 1080 short edge",
+    "character": 6.0,
+    "propMajor": 4.5,
+    "propDetail": 2.75,
+    "background": 3.5,
+    "annotation": 3.0,
+    "cap": "round",
+    "join": "round",
+    "jitter": {
+      "character": 1.4,
+      "prop": 1.8,
+      "background": 2.4
+    },
+    "doubleStroke": {
+      "enabled": true,
+      "secondPassOpacity": 0.55,
+      "secondPassOffset": 1.2
+    },
+    "circleOvershootRad": 0.35,
+    "fillMisregistration": {
+      "dx": 4,
+      "dy": 3,
+      "note": "Colour fill sits slightly off the outline, like hand colouring"
+    }
+  },
+  "paper": {
+    "base": "#F3E9D6",
+    "grain": {
+      "type": "fractalNoise",
+      "baseFrequency": 0.9,
+      "octaves": 3,
+      "opacity": 0.1
+    },
+    "mottle": {
+      "type": "fractalNoise",
+      "baseFrequency": 0.006,
+      "octaves": 2,
+      "opacity": 0.12
+    },
+    "fibers": {
+      "countPerMegapixel": 90,
+      "color": "#C9B48F",
+      "opacity": 0.35
+    },
+    "vignette": {
+      "color": "#C9B48F",
+      "opacity": 0.22
+    },
+    "motion": "static - paper never moves, only the drawing on it"
+  },
+  "caption": {
+    "font": "Patrick Hand",
+    "fontFallback": [
+      "Caveat",
+      "Comic Neue",
+      "sans-serif"
+    ],
+    "textColor": "#2B2622",
+    "boxFill": "#FBF6EA",
+    "boxStroke": "#2B2622",
+    "boxStrokeWidth": 3,
+    "boxShadow": {
+      "color": "#2B2622",
+      "opacity": 0.14,
+      "dx": 7,
+      "dy": 8
+    },
+    "boxRadius": 22,
+    "tape": {
+      "enabled": true,
+      "color": "#F2B134",
+      "opacity": 0.55,
+      "note": "Optional strip of masking tape on top-left corner"
+    },
+    "maxLines": 2,
+    "case": "sentence case",
+    "punctuation": "no trailing full stop on single phrases",
+    "formats": {
+      "16x9": {
+        "canvas": [
+          1920,
+          1080
+        ],
+        "fontSize": 54,
+        "lineHeight": 1.18,
+        "maxWidthPct": 0.66,
+        "maxCharsPerLine": 42,
+        "paddingX": 44,
+        "paddingY": 20,
+        "anchor": "bottom-center",
+        "bottomMarginPx": 70
+      },
+      "9x16": {
+        "canvas": [
+          1080,
+          1920
+        ],
+        "fontSize": 60,
+        "lineHeight": 1.18,
+        "maxWidthPct": 0.84,
+        "maxCharsPerLine": 26,
+        "paddingX": 40,
+        "paddingY": 22,
+        "anchor": "center at 71% height",
+        "centerYPct": 0.71
+      }
+    },
+    "timing": {
+      "minOnScreenSec": 1.2,
+      "maxOnScreenSec": 4.5,
+      "maxWordsPerCaption": 9,
+      "fadeMs": 140
+    }
+  },
+  "annotationFont": {
+    "family": "Caveat",
+    "weight": 700,
+    "sizeRange16x9": [
+      40,
+      64
+    ],
+    "sizeRange9x16": [
+      48,
+      72
+    ],
+    "color": "#2B2622"
+  },
+  "layout": {
+    "16x9": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "safeTitle": 0.05,
+      "safeAction": 0.035,
+      "floorLineY": 0.8,
+      "characterHeightPct": [
+        0.32,
+        0.55
+      ],
+      "captionZone": "bottom 20%",
+      "grid": "rule of thirds; hero on a vertical third, never dead centre unless close-up"
+    },
+    "9x16": {
+      "canvas": [
+        1080,
+        1920
+      ],
+      "safeTop": 0.1,
+      "safeBottom": 0.2,
+      "safeRight": 0.12,
+      "safeLeft": 0.05,
+      "floorLineY": 0.62,
+      "characterHeightPct": [
+        0.24,
+        0.38
+      ],
+      "captionZone": "62%-80% height",
+      "grid": "vertical stack: setting (top) / action (middle) / caption (lower-middle); keep the bottom 20% free of key art"
+    }
+  },
+  "character": {
+    "name": "Pip",
+    "headDiameterUnit": "H",
+    "headDiameterPx16x9": 100,
+    "totalHeightH": 4.4,
+    "proportionsH": {
+      "head": 1.0,
+      "neck": 0.12,
+      "torso": 1.45,
+      "upperArm": 0.78,
+      "forearm": 0.72,
+      "thigh": 0.86,
+      "shin": 0.86,
+      "foot": 0.32
+    },
+    "signature": {
+      "scarf": "teal #2A9D8F",
+      "hairTuft": "3 curled strokes, top-left of head",
+      "shoes": "ink-filled ovals"
+    },
+    "face": {
+      "eyes": "solid ink dots, 0.09H",
+      "brows": "short curved strokes",
+      "mouth": "single stroke",
+      "cheeks": "blush #F2A6A0 ovals at 45% opacity",
+      "nose": "none"
+    },
+    "limbs": "single strokes, 2 segments each, joints always slightly bent (5-25 deg), hands are small open circles 0.16H"
+  },
+  "motion": {
+    "fps": 30,
+    "boil": {
+      "enabled": true,
+      "fps": 8,
+      "description": "Outline re-jitters 8 times/sec with 3 cached seeds - gives living-line feel"
+    },
+    "easing": "easeInOutSine for camera; easeOutBack (overshoot 1.2) for pops; easeOutCubic for draw-on",
+    "camera": {
+      "maxZoomPerSec": 0.06,
+      "maxPanPctPerSec": 0.04,
+      "shotTypes": [
+        "wide",
+        "medium",
+        "close-up",
+        "insert",
+        "metaphor"
+      ]
+    },
+    "drawOnMs": [
+      400,
+      900
+    ],
+    "idle": "breathing: torso scaleY 1.0-1.015 over 3.2s; blink every 2.5-5s (90ms)",
+    "transitions": [
+      "paper slide",
+      "ink wipe",
+      "cross-dissolve 400ms",
+      "match cut on shape"
+    ],
+    "forbidden": [
+      "whip pans",
+      "3D rotations",
+      "glitch",
+      "chromatic aberration",
+      "lens flares",
+      "hard shake"
+    ]
+  }
+}
